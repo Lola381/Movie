@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Catalog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    
+    .horizontal-bg {
+      display: flex;
+      flex-direction: row;
+      height: 100vh;
+      width: 100vw;
+    }
+    .horizontal-bg div {
+      flex: 1;
+      background-size: cover;
+      background-position: center;
+    }
+    .image1 { background-image: url('https://i.pinimg.com/736x/92/6e/6e/926e6e48376389ccff67eb89f61c9793.jpg'); }
+    .image2 { background-image: url('https://i.pinimg.com/1200x/d2/b2/78/d2b27869e1180892e786a5a32868f3df.jpg'); }
+    .image3 { background-image: url('https://i.pinimg.com/1200x/f3/6b/e0/f36be0bb90ea88dbee973eae59b8dc08.jpg'); }
+
+    
+    .frosted {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+   
+    .content-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      pointer-events: none; 
+    }
+
+    .content-wrapper > div {
+      pointer-events: auto; 
+      width: 50%; 
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div class="horizontal-bg">
+    <div class="image1"></div>
+    <div class="image2"></div>
+    <div class="image3"></div>
+  </div>
+
+<div class="content-wrapper">
+  <div class="max-w-3xl w-full frosted p-8 rounded-2xl shadow-2xl border border-white/30 hover:scale-105 transition-transform duration-300">
+    <h1 class="text-4xl font-extrabold mb-6 text-center text-white drop-shadow-lg">Movie Catalog</h1>
+
+    <form id="addMovieForm" class="mb-6 space-y-4">
+      <input type="text" id="title" placeholder="Title" class="w-full p-3 border rounded-lg bg-white/30 placeholder-white text-white"/>
+      <input type="text" id="director" placeholder="Director" class="w-full p-3 border rounded-lg bg-white/30 placeholder-white text-white"/>
+      <input type="text" id="genre" placeholder="Genre" class="w-full p-3 border rounded-lg bg-white/30 placeholder-white text-white"/>
+      <input type="number" id="release_year" placeholder="Release Year" class="w-full p-3 border rounded-lg bg-white/30 placeholder-white text-white"/>
+      <input type="number" step="0.1" id="rating" placeholder="Rating" class="w-full p-3 border rounded-lg bg-white/30 placeholder-white text-white"/>
+      <button type="submit" class="w-full bg-amber-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-amber-600 transition-colors duration-300">Add Movie</button>
+    </form>
+
+    
+    <div id="movies" class="space-y-4 text-white"></div>
+  </div>
+</div>
+
+<style>
+  .frosted {
+    background: rgba(255, 255, 255, 0.3); /* slightly more opaque */
+    backdrop-filter: blur(15px); /* stronger blur */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+</style>
+
+  <script src="app.js"></script>
+</body>
+</html>
